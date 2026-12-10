@@ -26,7 +26,19 @@ namespace Session07Task
         {
             return $"{City}, {Street}, {BuildingNumber}";
         }
+        public static DeliveryAddress ReadAddress()
+        {
+            Console.Write("City: ");
+            string city = Console.ReadLine();
 
+            Console.Write("Street: ");
+            string street = Console.ReadLine();
+
+            Console.Write("Building Number: ");
+            int building = int.Parse(Console.ReadLine());
+
+            return new DeliveryAddress(city, street, building);
+        }
 
 
     }

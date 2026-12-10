@@ -7,20 +7,23 @@ namespace Session07Task
     internal class DeliveryCenter
     {
         private Shipment[] shipments;
+        public string CenterName { get; private set; }
 
-        public DeliveryCenter()
+
+        public DeliveryCenter(string centerName)
         {
+            CenterName = centerName;
             shipments = new Shipment[20];
         }
 
         public bool AddShipment(Shipment s)
         {
-            if (shipments == null)
+            if(shipments == null)
                 return false;
 
             for (int i = 0; i < shipments.Length; i++)
             {
-                if (shipments[i].TrackingCode == null)
+                if(shipments[i] == null)
                 {
                     shipments[i] = s;
                     return true;
